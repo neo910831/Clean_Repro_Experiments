@@ -1,0 +1,13 @@
+{
+  "stage": "cv_fold_0_pretrain",
+  "kind": "pretrain",
+  "seed": 42,
+  "train_n": 5333,
+  "val_n": 2667,
+  "epochs_run": 25,
+  "best_epoch": 25,
+  "best_value": 0.020964851576678083,
+  "seconds": 285.69127989999834,
+  "checkpoint": "cv_seed42\\fold_0_pretrain\\best.pt",
+  "checkpoint_sha256": "8314b6367f6066b44eb0dbd102ed3ec1732988014746925c5110a0cf41fa034c"
+}

@@ -1,0 +1,18 @@
+{
+  "status": "complete",
+  "added_fits": 0,
+  "weights_unchanged": true,
+  "weights_sha256": {
+    "42_full": "77becff09fbc197eab19b7c80e307ea04ac8269cd448c287b87f5d3dbd1ec36e",
+    "42_scratch": "4559cb50e28fba2cd04c6c04f7c2bc7aeda7b7f1ea958586be571aea2af58709",
+    "43_full": "ef1fe2144660d955e4c5a95d66ae54dbc5a4e053780b97b6c4a5d515a540f878",
+    "43_scratch": "c46bfd8d1aff639e30175cdfb998394ab366398ca431c2ca25a15707ebe43b50",
+    "44_full": "0c3fddc9ef81631c8a22c581a945270b9f801ca32fafd9229df337f058977dc3",
+    "44_scratch": "c6a7050ea972dbb0297812ab5ea7bf5d4cd312f40b81fd4adcc80951eb149319",
+    "45_full": "d431cc700b94070b8e81371779c06b241c5df2cae8413e53d63da9b2b0b26076",
+    "45_scratch": "d3d6c6f91d264c52711f15da87cf24b4e2ea13e5c94065eefe5ec340bbc28ee0",
+    "46_full": "000ee4ade70a5c77c9d3724f26e3715ef7511675064a8a152a5d7e0adeed29a5",
+    "46_scratch": "f9346efde2a8a6ea4ac5c5799c55a13be4e51529eedf5bd6f2cb879a2f910701"
+  },
+  "frozen_manifest_sha256": "d65b5f7824a4b64ba429b5cd4e5bccd4a6a284bb3a46145f8f49641040a7839e"
+}

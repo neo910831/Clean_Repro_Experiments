@@ -1,0 +1,13 @@
+{
+  "stage": "seed_45_scratch",
+  "kind": "scratch",
+  "seed": 45,
+  "train_n": 7200,
+  "val_n": 800,
+  "epochs_run": 23,
+  "best_epoch": 15,
+  "best_value": 0.4766541366177233,
+  "seconds": 189.51133019999907,
+  "checkpoint": "seeds_42_46\\seed_45\\scratch\\best.pt",
+  "checkpoint_sha256": "d3d6c6f91d264c52711f15da87cf24b4e2ea13e5c94065eefe5ec340bbc28ee0"
+}

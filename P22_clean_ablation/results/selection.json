@@ -1,0 +1,16 @@
+{
+  "selection_rule": "Maximum A/B 3-fold clean mean AP (ZERO eICU SHIFT)",
+  "selected_rounds": {
+    "original": 300,
+    "temporal": 650
+  },
+  "xgboost_version": "3.4.1",
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "elapsed_seconds": 226.25295249999908
+}

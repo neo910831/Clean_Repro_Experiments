@@ -1,0 +1,102 @@
+{
+  "protocol": "Clean P26 Ablation: ZERO eICU SHIFT / mapped_shift; symmetric aug=none GCS-blind specialists",
+  "selected_primary_rounds": {
+    "original": 300,
+    "temporal": 650
+  },
+  "selected_routes": {
+    "original_selected": {
+      "by_gcs_full": {
+        "primary_label": "original_selected",
+        "track": "original",
+        "primary_rounds": 300,
+        "specialist": "blind_xgb",
+        "specialist_rounds": 650,
+        "weight": 1.0,
+        "ab_clean_ap": 0.553761398611802,
+        "ab_gcs_full_ap": 0.5073936062540608,
+        "ab_avg_50_50": 0.5305775024329313,
+        "passes_clean_guard": true
+      },
+      "by_50_50": {
+        "primary_label": "original_selected",
+        "track": "original",
+        "primary_rounds": 300,
+        "specialist": "blind_xgb",
+        "specialist_rounds": 650,
+        "weight": 1.0,
+        "ab_clean_ap": 0.553761398611802,
+        "ab_gcs_full_ap": 0.5073936062540608,
+        "ab_avg_50_50": 0.5305775024329313,
+        "passes_clean_guard": true
+      },
+      "same_winner": true
+    },
+    "original_650": {
+      "by_gcs_full": {
+        "primary_label": "original_650",
+        "track": "original",
+        "primary_rounds": 650,
+        "specialist": "blind_xgb",
+        "specialist_rounds": 650,
+        "weight": 1.0,
+        "ab_clean_ap": 0.5520083290233461,
+        "ab_gcs_full_ap": 0.5073936062540608,
+        "ab_avg_50_50": 0.5297009676387034,
+        "passes_clean_guard": true
+      },
+      "by_50_50": {
+        "primary_label": "original_650",
+        "track": "original",
+        "primary_rounds": 650,
+        "specialist": "blind_xgb",
+        "specialist_rounds": 650,
+        "weight": 1.0,
+        "ab_clean_ap": 0.5520083290233461,
+        "ab_gcs_full_ap": 0.5073936062540608,
+        "ab_avg_50_50": 0.5297009676387034,
+        "passes_clean_guard": true
+      },
+      "same_winner": true
+    },
+    "temporal_selected": {
+      "by_gcs_full": {
+        "primary_label": "temporal_selected",
+        "track": "temporal",
+        "primary_rounds": 650,
+        "specialist": "blind_xgb",
+        "specialist_rounds": 650,
+        "weight": 1.0,
+        "ab_clean_ap": 0.5553543726124398,
+        "ab_gcs_full_ap": 0.5101683169021248,
+        "ab_avg_50_50": 0.5327613447572823,
+        "passes_clean_guard": true
+      },
+      "by_50_50": {
+        "primary_label": "temporal_selected",
+        "track": "temporal",
+        "primary_rounds": 650,
+        "specialist": "blind_xgb",
+        "specialist_rounds": 650,
+        "weight": 1.0,
+        "ab_clean_ap": 0.5553543726124398,
+        "ab_gcs_full_ap": 0.5101683169021248,
+        "ab_avg_50_50": 0.5327613447572823,
+        "passes_clean_guard": true
+      },
+      "same_winner": true
+    }
+  },
+  "versions": {
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0"
+  },
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "elapsed_seconds": 418.94795349999913
+}

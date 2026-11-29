@@ -1,0 +1,36 @@
+category,model_name,source_stage,train_data,eval_mode,zero_eicu_leakage,set_c_clean_ap,set_c_clean_auroc,set_c_clean_brier,set_c_gcs_full_ap,set_c_six_full_ap,eicu_hourly_ap,eicu_hourly_auroc,eicu_native_ap,notes
+ML_Frozen_Baseline,XGBoost Full (300t median imp),P7/P62,P12 A+B (8000),seed42,Yes,0.57985,0.87489,0.08736,0.45383,0.43246,0.47750,0.82381,0.47924,435 cols median imputation baseline
+ML_Frozen_Baseline,XGBoost Elastic (300t median imp),P7/P62,P12 A+B (8000),seed42,Yes,0.57134,0.87429,0.08808,0.44681,0.42811,0.48957,0.83205,0.47724,322 cols Elastic selection baseline
+ML_Clean_Redo,Clean P22: original_300 (native NaN),P22_clean_ablation,P12 A+B (8000),seed42,Yes,0.58164,0.87847,0.08706,0.46984,0.43753,0.49458,0.82106,0.49556,435 cols native NaN xgb3; A/B clean selected
+ML_Clean_Redo,Clean P22: original_300 (native NaN),P22_clean_ablation,P12 A+B (8000),5seed_mean,Yes,0.58105,0.87775,,0.46553,0.43231,0.50021,0.82162,0.50125,5-seed mean (42-46)
+ML_Clean_Redo,Clean P22: original_300 (native NaN),P22_clean_ablation,P12 A+B (8000),5seed_ens,Yes,0.58370,0.87862,0.08685,0.46799,0.43575,0.50523,0.82287,0.50454,5-seed prob ensemble (42-46)
+ML_Clean_Redo,Clean P22: original_650 (native NaN),P22_clean_ablation,P12 A+B (8000),seed42,Yes,0.59131,0.88139,0.08570,0.48509,0.44807,0.48704,0.82173,0.48323,435 cols native NaN xgb3 matched 650 trees
+ML_Clean_Redo,Clean P22: original_650 (native NaN),P22_clean_ablation,P12 A+B (8000),5seed_mean,Yes,0.59034,0.88010,,0.47957,0.44788,0.49406,0.82435,0.48976,5-seed mean (42-46)
+ML_Clean_Redo,Clean P22: original_650 (native NaN),P22_clean_ablation,P12 A+B (8000),5seed_ens,Yes,0.59299,0.88107,0.08564,0.48247,0.45137,0.50165,0.82651,0.49840,5-seed prob ensemble (42-46)
+ML_Clean_Redo,Clean P22: temporal_650 (native NaN),P22_clean_ablation,P12 A+B (8000),seed42,Yes,0.59707,0.88003,0.08541,0.48261,0.44438,0.47378,0.81052,0.47441,575 cols (435+140 temporal) A/B clean selected
+ML_Clean_Redo,Clean P22: temporal_650 (native NaN),P22_clean_ablation,P12 A+B (8000),5seed_mean,Yes,0.59537,0.87941,,0.47963,0.43933,0.47618,0.81772,0.47442,5-seed mean (42-46)
+ML_Clean_Redo,Clean P22: temporal_650 (native NaN),P22_clean_ablation,P12 A+B (8000),5seed_ens,Yes,0.59809,0.88040,0.08524,0.48299,0.44330,0.48221,0.82022,0.47952,5-seed prob ensemble (42-46)
+ML_Clean_Redo,Clean P26: original_300 -> blind_xgb@650,P26_clean_ablation,P12 A+B (8000),seed42,Yes,0.58223,0.87880,0.08699,0.52881,0.48504,0.49930,0.81775,0.49588,Pure A/B GCS-blind routing; zero temporal; zero eICU SHIFT
+ML_Clean_Redo,Clean P26: original_300 -> blind_xgb@650,P26_clean_ablation,P12 A+B (8000),5seed_mean,Yes,0.58152,0.87800,,0.52971,0.47926,0.50266,0.81785,0.50322,5-seed mean (42-46)
+ML_Clean_Redo,Clean P26: original_300 -> blind_xgb@650,P26_clean_ablation,P12 A+B (8000),5seed_ens,Yes,0.58416,0.87887,0.08679,0.53309,0.48361,0.50677,0.81917,0.50982,5-seed prob ensemble (42-46)
+ML_Clean_Redo,Clean P26: original_650 -> blind_xgb@650,P26_clean_ablation,P12 A+B (8000),seed42,Yes,0.59211,0.88177,0.08558,0.52881,0.48504,0.49303,0.82605,0.48833,Pure A/B GCS-blind routing; zero temporal; matches/beats old P28
+ML_Clean_Redo,Clean P26: original_650 -> blind_xgb@650,P26_clean_ablation,P12 A+B (8000),5seed_mean,Yes,0.59102,0.88042,,0.52971,0.47926,0.50005,0.82642,0.49689,5-seed mean (42-46)
+ML_Clean_Redo,Clean P26: original_650 -> blind_xgb@650,P26_clean_ablation,P12 A+B (8000),5seed_ens,Yes,0.59363,0.88139,0.08554,0.53309,0.48361,0.50653,0.82880,0.50541,5-seed prob ensemble (42-46)
+ML_Clean_Redo,Clean P26: temporal_650 -> blind_xgb@650,P26_clean_ablation,P12 A+B (8000),seed42,Yes,0.59770,0.88027,0.08534,0.53544,0.48966,0.48606,0.81323,0.48711,Pure A/B GCS-blind routing + 140 temporal cols; zero eICU SHIFT
+ML_Clean_Redo,Clean P26: temporal_650 -> blind_xgb@650,P26_clean_ablation,P12 A+B (8000),5seed_mean,Yes,0.59578,0.87959,,0.53595,0.49188,0.48282,0.82031,0.48078,5-seed mean (42-46)
+ML_Clean_Redo,Clean P26: temporal_650 -> blind_xgb@650,P26_clean_ablation,P12 A+B (8000),5seed_ens,Yes,0.59843,0.88055,0.08519,0.53922,0.49648,0.48819,0.82287,0.48499,5-seed prob ensemble (42-46)
+Lit_Safe_ML,R1 XGBoost (paper params 100t d5),R1_baseline,P12 A+B (8000),seed42,Yes,0.54911,0.86458,0.09093,0.44212,0.41068,0.43199,0.82731,0.42783,148 dynamic diff features; no static or missing flags
+Lit_Safe_ML,R1 XGBoost (matched 300t d3),R1_baseline,P12 A+B (8000),seed42,Yes,0.54656,0.86492,,0.44927,0.40935,0.43332,0.82244,0.43845,148 dynamic diff features; matched tree capacity
+Lit_Safe_ML,MA-GBT Full/plain off (no penalty),P62,P12 A+B (8000),seed42,Yes,0.57818,0.87489,0.08758,0.46047,0.43470,0.47073,0.83044,0.47286,300t d3 author GBT M=None control; rho=100%
+Lit_Safe_ML,MA-GBT Full/plain MA-AP (alpha=0.1),P62,P12 A+B (8000),seed42,Yes,0.57683,0.87447,0.08757,0.45913,0.43512,0.48879,0.82807,0.48272,Pure A/B clean selection; rho=100% (effectively unpenalized)
+Lit_Safe_ML,MA-GBT Full/plain MA-rho95 (alpha=1000),P62,P12 A+B (8000),seed42,Yes,0.54190,0.86069,0.09151,0.38776,0.38814,0.41840,0.77553,0.37309,Set C rho=3.52% but Demo rho rebounds to 93.48%
+Lit_Safe_ML,MA-GBT Full/gcs60 MA-AP (alpha=0.001),P62,P12 A+B (8000),seed42,Yes,0.57557,0.87221,0.08806,0.50839,0.46246,0.44488,0.81630,0.44570,GCS60 weighted copies; hurts eICU Demo (-4.39pp)
+Lit_Safe_ML,MA-GBT Elastic/plain MA-AP (alpha=0.01),P62,P12 A+B (8000),seed42,Yes,0.57887,0.87340,0.08793,0.45577,0.41968,0.46923,0.83297,0.46420,322 cols Elastic; rho=100%
+Lit_Safe_ML,MA-GBT Elastic/gcs60 MA-AP (alpha=0.001),P62,P12 A+B (8000),seed42,Yes,0.57001,0.87224,0.08867,0.50292,0.45008,0.43545,0.81125,0.43251,322 cols Elastic + GCS60
+Lit_DL_Redo,SMART+Static Full (pretrain+finetune),SMART_static_5seed,P12 A+B (8000),5seed_mean,Yes,0.56259,0.86816,,0.45349,0.42406,0.39824,0.79688,0.39821,37 dynamic + 12 static; AdamW+Cosine+early stop
+Lit_DL_Redo,SMART+Static Full (pretrain+finetune),SMART_static_5seed,P12 A+B (8000),5seed_ens,Yes,0.57512,0.87385,0.08852,0.46630,0.43532,0.40832,0.80815,0.40825,5-seed ens; GCS full less-drop sig beats XGB_Full & Scratch
+Lit_DL_Redo,SMART+Static Scratch (no pretrain),SMART_static_5seed,P12 A+B (8000),5seed_mean,Yes,0.56456,0.86830,,0.44981,0.42329,0.37895,0.78517,0.37861,5-seed mean (42-46); freeze_epochs=0
+Lit_DL_Redo,SMART+Static Scratch (no pretrain),SMART_static_5seed,P12 A+B (8000),5seed_ens,Yes,0.57564,0.87304,0.09014,0.45895,0.43400,0.39311,0.79243,0.39238,5-seed prob ensemble (42-46)
+Lit_Safe_DL,KEDGN A+B (author hyperparams 9ep),P54/P55,P12 A+B (8000),5seed_mean,Yes,0.54569,0.86618,,0.41672,0.39776,0.40869,0.79418,0.39718,36 dyn + 9 static; 1:1 balanced sampling; zero tuning
+Lit_Safe_DL,KEDGN A+B (author hyperparams 9ep),P54/P55,P12 A+B (8000),5seed_ens,Yes,0.57502,0.87790,0.13456,0.44486,0.43713,0.46375,0.81484,0.44640,5-seed prob ens; high Brier due to uncalibrated 1:1 sampling
+Lit_Safe_DL,KEDGN Set A (frozen author 3198 stays),P53/P55,P12 Set A (3198),5seed_ens,Yes,0.54977,0.86636,0.13933,0.43073,0.42949,0.44998,0.81177,0.44596,Only 3198 training stays; not directly comparable to A+B

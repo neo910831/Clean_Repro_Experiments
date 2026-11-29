@@ -1,0 +1,13 @@
+{
+  "stage": "cv_fold_1_scratch",
+  "kind": "scratch",
+  "seed": 42,
+  "train_n": 5333,
+  "val_n": 2667,
+  "epochs_run": 22,
+  "best_epoch": 14,
+  "best_value": 0.5503546834321631,
+  "seconds": 152.06707969999843,
+  "checkpoint": "cv_seed42\\fold_1_scratch\\best.pt",
+  "checkpoint_sha256": "c2bc35206793681a27bbd6f40cfdf78cd819cf81493fc0cead102e62897ff3f9"
+}

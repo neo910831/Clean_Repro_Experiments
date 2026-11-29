@@ -1,0 +1,13 @@
+{
+  "stage": "seed_42_full",
+  "kind": "full",
+  "seed": 42,
+  "train_n": 7200,
+  "val_n": 800,
+  "epochs_run": 25,
+  "best_epoch": 19,
+  "best_value": 0.5022735852147925,
+  "seconds": 176.7121760000009,
+  "checkpoint": "seeds_42_46\\seed_42\\full\\best.pt",
+  "checkpoint_sha256": "77becff09fbc197eab19b7c80e307ea04ac8269cd448c287b87f5d3dbd1ec36e"
+}

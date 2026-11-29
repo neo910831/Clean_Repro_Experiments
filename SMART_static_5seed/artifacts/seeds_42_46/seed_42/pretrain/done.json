@@ -1,0 +1,13 @@
+{
+  "stage": "seed_42_pretrain",
+  "kind": "pretrain",
+  "seed": 42,
+  "train_n": 7200,
+  "val_n": 800,
+  "epochs_run": 25,
+  "best_epoch": 25,
+  "best_value": 0.020271952787210265,
+  "seconds": 304.6898637000013,
+  "checkpoint": "seeds_42_46\\seed_42\\pretrain\\best.pt",
+  "checkpoint_sha256": "e0487f3310ab7765af8261d70618f19bcb44671354aaaf66f6bc43c6b0c51d4d"
+}

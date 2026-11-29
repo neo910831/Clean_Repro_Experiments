@@ -1,0 +1,13 @@
+{
+  "stage": "cv_fold_0_full",
+  "kind": "full",
+  "seed": 42,
+  "train_n": 5333,
+  "val_n": 2667,
+  "epochs_run": 18,
+  "best_epoch": 10,
+  "best_value": 0.5103429539419987,
+  "seconds": 110.4633001000002,
+  "checkpoint": "cv_seed42\\fold_0_full\\best.pt",
+  "checkpoint_sha256": "fd805396ec918b5ef56561c50b397252dff841bdb00c0fca6bd0ca964e0b7c3a"
+}
