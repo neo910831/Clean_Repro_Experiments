@@ -1,0 +1,17 @@
+{
+  "variant": "plain",
+  "seed": 46,
+  "arch": {
+    "tag": "h8",
+    "hidden_dim": 8,
+    "query_vector_dim": 5,
+    "node_emb_dim": 9
+  },
+  "best_epoch": 5,
+  "val_metrics": {
+    "ap": 0.4982935023842715,
+    "auroc": 0.8537686877076411,
+    "brier": 0.09252345842345919
+  },
+  "ckpt_sha256": "14868b511a2aa62b2231c7d2d8f4447128d647d3b20878b9d235c9af6480be4b"
+}

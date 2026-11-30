@@ -1,0 +1,17 @@
+{
+  "variant": "chandrop",
+  "seed": 44,
+  "arch": {
+    "tag": "h8",
+    "hidden_dim": 8,
+    "query_vector_dim": 5,
+    "node_emb_dim": 9
+  },
+  "best_epoch": 8,
+  "val_metrics": {
+    "ap": 0.5595818169754289,
+    "auroc": 0.8603742732558138,
+    "brier": 0.08737950795066024
+  },
+  "ckpt_sha256": "af386af5983d27355fa0722da0d7ac08470d07ee5033567d704ba8f233c2ae42"
+}

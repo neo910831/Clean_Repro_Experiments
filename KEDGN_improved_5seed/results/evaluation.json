@@ -1,0 +1,11 @@
+{
+  "selected_arch": {
+    "tag": "h8",
+    "hidden_dim": 8,
+    "query_vector_dim": 5,
+    "node_emb_dim": 9
+  },
+  "new_training_fits": 0,
+  "all_frozen_hashes_verified": true,
+  "elapsed_seconds": 119.52542340000218
+}

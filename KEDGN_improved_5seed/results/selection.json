@@ -1,0 +1,60 @@
+{
+  "selection_rule": "Maximum pure A/B 3-fold pooled OOF clean AP (ZERO Set C / eICU access)",
+  "selected_arch": {
+    "tag": "h8",
+    "hidden_dim": 8,
+    "query_vector_dim": 5,
+    "node_emb_dim": 9
+  },
+  "cv_elapsed_seconds": 1564.1443070000023,
+  "config": {
+    "name": "KEDGN+Fixed (Explicit Mask, Fixed Static Norm, 48h Grid, Calibrated CE, AdamW+EarlyStop)",
+    "upstream_commit": "c82bc004cd1d1305fc58ca7150369d78682fccad",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "hours": 48,
+    "num_variables": 36,
+    "static_dim": 12,
+    "plm_rep_dim": 768,
+    "rarity_alpha": 1.0,
+    "node_readout_dim": 4,
+    "dropout": 0.15,
+    "max_epochs": 35,
+    "early_stop_patience": 8,
+    "min_select_epoch": 5,
+    "batch_size": 128,
+    "lr": 0.002,
+    "min_lr": 1e-05,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "val_fraction": 0.1,
+    "hidden_candidates": [
+      {
+        "tag": "h8",
+        "hidden_dim": 8,
+        "query_vector_dim": 5,
+        "node_emb_dim": 9
+      },
+      {
+        "tag": "h16",
+        "hidden_dim": 16,
+        "query_vector_dim": 8,
+        "node_emb_dim": 16
+      },
+      {
+        "tag": "h32",
+        "hidden_dim": 32,
+        "query_vector_dim": 8,
+        "node_emb_dim": 16
+      }
+    ],
+    "chandrop_prob": 0.5,
+    "chandrop_min_k": 1,
+    "chandrop_max_k": 6
+  }
+}

@@ -1,6 +1,9 @@
 # KEDGN 復現限制盤點與改進建議（組員開發參考）
 
-整理日期：2026-11-29。本文件彙整既有 **KEDGN（NeurIPS 2024）** 復現實驗（[P53](../ML/reports/P53_kedgn_frozen_transfer_results.md)、[P54](../ML/reports/P54_kedgn_ab_transfer_results.md)、[P55](../ML/reports/P55_kedgn_missingness_results.md)）中對 KEDGN 結構性不利的前提，並提出一套**可逐步消融、嚴守零測試洩漏紀律**的改進實驗藍圖。
+整理日期：2026-11-30（**已於 [KEDGN_improved_5seed/](KEDGN_improved_5seed/RESULTS.md) 完成 Phase 1–2 與隨機通道遮蔽 Phase 3a 實作與五種子驗證**）。本文件彙整既有 **KEDGN（NeurIPS 2024）** 復現實驗（[P53](../ML/reports/P53_kedgn_frozen_transfer_results.md)、[P54](../ML/reports/P54_kedgn_ab_transfer_results.md)、[P55](../ML/reports/P55_kedgn_missingness_results.md)）中對 KEDGN 結構性不利的前提、本次實作新發現的原作者靜態標準化 Bug，以及實際重訓驗證結果與後續可延伸方向。
+
+> **實測驗證速報（詳見 [KEDGN_improved_5seed/RESULTS.md](KEDGN_improved_5seed/RESULTS.md)）**：
+> 完成下述改進 1–5（修復靜態 `<= 0` 歸零 Bug＋顯式 Mask 保留 `value==0`＋48h 網格＋校準 `CrossEntropyLoss`＋AdamW/Cosine 早停＋純 A/B 選 `h8`＋隨機通道遮蔽 `ChanDrop`）後，**`KEDGN+Fixed` 五種子集成在 Set C 未遮蔽由 `0.5750` 躍升至 `0.59097`（AUROC `0.8804`）、Brier 由 `0.1346` 降至 `0.0874–0.0883`、GCS 全遮由 `0.4449` 升至 `0.48670`、六項全遮由 `0.4371` 升至 `0.46472`（兩項全遮皆以 95% CI 顯著擊敗 `XGBoost Full`），且 eICU Demo 原始間隔退化完全歸零（`0.4666 → 0.4661`）**！
 
 ---
 
@@ -28,13 +31,14 @@
   1. **零重訓後處理校準（Post-hoc Calibration）**：直接利用 P54 既有的 A/B 三折 OOF logits，在折內擬合 **溫度縮放（Temperature Scaling）或 Platt Scaling**（或依先驗勝算比做 Bayesian prior shift 校正：`logit_cal = logit + log(π_true / (1 − π_true))`），凍結後套用到 Set C 與 eICU。完全不改變 AP/AUROC，立刻讓 Brier 與固定門檻敏感度回到公平可比口徑。
   2. **訓練端改用自然分布＋加權損失**：移除 1:1 過採樣，改用自然批次搭配標準 `CrossEntropyLoss`（或適度 `pos_weight`），直接對照對 AP、Brier 與單種子穩定性的影響。
 
-### 改進 2（優先級最高、臨床意義最大）：修正輸入通道、正值 Mask 與資料清洗對齊
+### 改進 2（優先級最高、臨床意義最大）：修復靜態歸零 Bug、顯式觀測 Mask 與資料清洗對齊（已完成驗證）
 - **現有問題**：
-  1. **正值 Mask（`value > 0`）誤殺關鍵零值訊號**：作者規則把所有 `<= 0` 的量測全部當成缺失（`mask = 0`），導致 **`Urine = 0`（無尿／急性腎衰竭高風險訊號）** 等合法零值被抹掉。
-  2. **少 1 個通道與邊界分鐘**：作者版為 36 通道（缺少 ML 組第 37 通道 `MechVent`），時間窗為 `minute < 2880`（不含第 48 小時端點），且未套用團隊 `prepare.py` 的單位與生理極端值清洗。
-- **改進做法**：
-  - 改由團隊清洗後的 `observations_AB.parquet`（與同規則清洗的 Set C / eICU）直接匯出顯式觀測遮罩（`mask = 1` 表示該時間點有合法量測，即便 `value == 0`），並納入第 37 通道 `MechVent`（為 `MechVent` 補上與其他變數同格式的文字描述與 BERT/GPT 嵌入）與 `0 <= minute <= 2880`。
-  - **消融建議**：將「僅修顯式 Mask（保留 36 通道）」與「37 通道＋團隊清洗」拆成兩步，單獨檢驗修正 `Urine = 0` 誤殺帶來的增益。
+  1. **原作者 `utils.py` 的靜態標準化 Bug（本次程式碼稽核新發現）**：`mask_normalize_static()` 在對 `Age / Height / Weight` 做完 z-score 後，將所有 `Ps <= 0` 歸零，等於把**所有低於平均年齡、體重、身高的病人靜態特徵全部抹除**。
+  2. **正值 Mask（`value > 0`）誤殺關鍵零值訊號**：作者規則把所有 `<= 0` 的量測全部當成缺失（`mask = 0`），導致 **`Urine = 0`（無尿／急性腎衰竭高風險訊號）與 `MechVent = 0`** 等合法零值被抹掉。
+  3. **通道與邊界差異**：作者 36 通道（已含 `MechVent`，僅將動態 `Weight` 放在靜態欄，與 ML 37 動態通道差在動態 `Weight`），時間窗為 `minute < 2880`（不含第 48 小時端點），且未套用團隊 `prepare.py` 的單位與生理極端值清洗。
+- **改進做法（已於 `KEDGN_improved_5seed` 落地）**：
+  - 改由團隊清洗後的 `observations_AB.parquet`（與同規則清洗的 Set C / eICU）直接匯出顯式觀測遮罩（`mask = 1` 表示該時間點有合法量測，完整保留 `value == 0`）與 `0 <= minute <= 2880`，並將靜態特徵改為無截斷 Bug 的 12 維穩健標準化＋觀測遮罩＋one-hot 編碼（與 `SMART_static_5seed` 一致）。
+  - *後續可選延伸*：若想進一步補齊第 37 通道動態 `Weight`，需額外用 BERT 產出對應變數的 768 維嵌入向量再擴充 `var_plm_rep_tensor`。
 
 ### 改進 3（優先級高、專解 eICU Demo 退化）：處理長序列外推（Length Extrapolation）
 - **現有問題**：P12 訓練序列最大長度僅 **215 個時間點**，但 eICU Demo 整點最長達 **547 點（127/782 筆超長）**、原始間隔最長達 **1,048 點（764/782 ＝ 97.7% 病例全部超長）**。循環更新狀態的動態圖網路在面對 **2.5–5 倍長度外推**時極易累積狀態漂移（實測 KEDGN A+B 在 eICU 整點 `0.4638`，一到 97.7% 超長的原始間隔立刻掉回 `0.4464`）。
